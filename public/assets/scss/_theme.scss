@@ -1,0 +1,33 @@
+// ==================================================
+// GLOBAL THEME COLORS (single place to edit)
+// ==================================================
+// Brand
+$app-primary: #3844ee !default;
+$app-secondary: #a3a4a5 !default;
+$app-success: #57b657 !default;
+$app-info: #248afd !default;
+$app-warning: #ffc100 !default;
+$app-danger: #ff4747 !default;
+$app-light: #f8f9fa !default;
+$app-dark: #282f3a !default;
+
+// Base UI
+$app-bg: #f5f7ff !default;
+$app-text: #1f1f1f !default;
+$app-border: #ced4da !default;
+
+// Sidebar (light mode)
+$app-sidebar-bg: #fff !default;
+$app-sidebar-text: $app-text !default;
+$app-sidebar-icon: #9ca3af !default;
+$app-sidebar-hover-bg: #1f2937 !default;
+$app-sidebar-active-bg: $app-primary !default;
+$app-sidebar-active-text: #ffffff !default;
+$app-sidebar-submenu-bg: #0f172a !default;
+$app-sidebar-submenu-text: #cbd5e1 !default;
+
+// Sidebar (dark mode)
+$app-sidebar-dark-bg: #232227 !default;
+$app-sidebar-dark-active-bg: #db339b !default;
+$app-sidebar-dark-hover-bg: #00ff62 !default;
+

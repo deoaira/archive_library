@@ -1,0 +1,16 @@
+@function color($key: "blue") {
+  @if map-has-key($colors, $key) {
+    @return map-get($colors, $key);
+  }
+
+  @if map-has-key($theme-colors, $key) {
+    @return map-get($theme-colors, $key);
+  }
+
+  @error 'Unknown color key: "#{$key}"';
+}
+
+// Functions
+@function social-color($key: "twitter") {
+  @return map-get($social-colors, $key);
+}
