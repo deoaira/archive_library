@@ -13,6 +13,21 @@ class Report extends Model
         $result = $db->query('SELECT * FROM reports');
         return $result->fetch_all(MYSQLI_ASSOC);
     }
+
+    public static function findById(int $id): ?array
+    {
+        $db = self::db();
+        $id = (int) $id;
+        if ($id <= 0) {
+            return null;
+        }
+
+        $stmt = $db->prepare('SELECT * FROM reports WHERE id = ? LIMIT 1');
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_assoc() ?: null;
+    }
+
     public static function create(): void
     {
         $db = self::db();
@@ -45,5 +60,43 @@ class Report extends Model
             ]);
         }
        
+    }
+
+    public static function deleteById(int $id): bool
+    {
+        $db = self::db();
+        $id = (int) $id;
+        if ($id <= 0) {
+            return false;
+        }
+
+        $row = self::findById($id);
+        if (!$row) {
+            return false;
+        }
+
+        $stmt = $db->prepare('DELETE FROM reports WHERE id = ?');
+        $stmt->bind_param('i', $id);
+        if (!$stmt->execute()) {
+            return false;
+        }
+
+        $deleted = $stmt->affected_rows > 0;
+        if (!$deleted) {
+            return false;
+        }
+
+        $file = trim((string)($row['file_name'] ?? ''));
+        if ($file !== '') {
+            $safe = basename($file);
+            if ($safe !== '' && strpos($safe, '..') === false) {
+                $path = BASE_PATH . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . $safe;
+                if (is_file($path)) {
+                    @unlink($path);
+                }
+            }
+        }
+
+        return true;
     }
 }

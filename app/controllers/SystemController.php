@@ -18,6 +18,7 @@ class SystemController extends Controller
         }
 
         (new \Database\Seeders\UserSeeder())->run();
+        (new \Database\Seeders\StudentSeeder())->run();
     }
 
     public function migrate(): void
@@ -30,17 +31,20 @@ class SystemController extends Controller
         }
 
         (new \Database\Migrations\CreateDatabase())->up();
-        (new \Database\Migrations\CreateStudentsTable())->up();
         (new \Database\Migrations\CreateUsersTable())->up();
-        (new \Database\Migrations\CreateInventoryTable())->up();
+        (new \Database\Migrations\CreateStudentsTable())->up();
         (new \Database\Migrations\CreateReportTable())->up();
+        (new \Database\Migrations\CreateBooksTable())->up();
+        (new \Database\Migrations\CreateBookRequestsTable())->up();
+        (new \Database\Migrations\CreateBorrowingsTable())->up();
         (new \Database\Seeders\UserSeeder())->run();
+        (new \Database\Seeders\StudentSeeder())->run();
 
         Flash::set('alert',[
             'success' => true,
             'icon' => 'success',
             'title' => 'Migration successful',
-            'text' => 'The database has been migrated successfully. \nThe default user is admin@example.com with password password123.'
+            'text' => 'The database has been migrated successfully. \nAdmin: admin@example.com / password123 \nStudent: student@example.com / password123'
         ]);
 
         header('Location: ' . BASE_URL . '/login');
@@ -48,7 +52,8 @@ class SystemController extends Controller
 
         echo 'Migration completed.';
     }
-    public function studentSeed(): void
+
+    public function migrateBooks(): void
     {
         $secret = \Core\Env::get('MIGRATION_KEY');
 
@@ -57,40 +62,19 @@ class SystemController extends Controller
             exit('Forbidden');
         }
 
-        (new \Database\Seeders\StudentFactorySeeder())->run(20);
-
-        Flash::set('alert',[
-            'success' => true,
-            'icon' => 'success',
-            'title' => 'Student seeding successful',
-            'text' => 'The students table has been seeded successfully.'
-        ]);
-
-        header('Location: ' . BASE_URL . '/dashboard');
-        exit;
-
-        echo 'Student seeding completed.';
-    }
-
-    public function inventorySeed(): void
-    {
-        $secret = \Core\Env::get('MIGRATION_KEY');
-
-        if (($_GET['key'] ?? '') !== $secret) {
-            http_response_code(403);
-            exit('Forbidden');
-        }
-
-        (new \Database\Seeders\InventoryFactorySeeder())->run(25);
+        (new \Database\Migrations\CreateBooksTable())->up();
+        (new \Database\Migrations\CreateBookRequestsTable())->up();
+        (new \Database\Migrations\CreateBorrowingsTable())->up();
 
         Flash::set('alert', [
             'success' => true,
             'icon' => 'success',
-            'title' => 'Inventory seeding successful',
-            'text' => 'Technology inventory items have been seeded successfully.'
+            'title' => 'Books migration successful',
+            'text' => 'Books table updated. Columns (like ISBN and book_banner_image) and book_requests table should now exist.'
         ]);
 
-        header('Location: ' . BASE_URL . '/inventory');
+        header('Location: ' . BASE_URL . '/book-catalog');
         exit;
     }
+    
 }

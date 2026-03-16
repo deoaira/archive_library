@@ -4,18 +4,16 @@ namespace Controllers;
 
 use Core\Auth;
 use Core\Controller;
+use Models\Inventory;
 
 class RootController extends Controller
 {
     public function index(): void
     {
-        if (!Auth::check()) {
-            header('Location: ' . BASE_URL . '/login');
-            exit;
-        }
+        // Fetch products to display on the landing page
+        
 
-        header('Location: ' . BASE_URL . '/dashboard');
-        exit;
+        // Render the home view with the new 'store' layout
+        
     }
 }
-

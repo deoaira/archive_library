@@ -39,7 +39,7 @@ class Router
 
     public function dispatch(string $uri): void
     {
-        $method = $_SERVER['REQUEST_METHOD'];
+        $method = $this->detectHttpMethod();
         $uri = $this->normalize($uri);
 
         $methodRoutes = $this->routes[$method] ?? [];
@@ -64,6 +64,35 @@ class Router
 
         http_response_code(404);
         echo '404 Not Found';
+    }
+
+    protected function detectHttpMethod(): string
+    {
+        $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+
+        // HTML forms only support GET/POST, so allow method spoofing via hidden input.
+        if ($method === 'POST') {
+            $override = $_POST['_method'] ?? null;
+
+            if (is_string($override) && $override !== '') {
+                $override = strtoupper(trim($override));
+
+                if (in_array($override, ['PUT', 'PATCH', 'DELETE'], true)) {
+                    $method = $override;
+                }
+            }
+        }
+
+        // Optional support for clients that send an override header.
+        $headerOverride = $_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] ?? null;
+        if (is_string($headerOverride) && $headerOverride !== '') {
+            $headerOverride = strtoupper(trim($headerOverride));
+            if (in_array($headerOverride, ['PUT', 'PATCH', 'DELETE'], true)) {
+                $method = $headerOverride;
+            }
+        }
+
+        return $method;
     }
 
     protected function normalize(string $uri): string

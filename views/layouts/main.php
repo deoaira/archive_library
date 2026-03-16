@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -24,7 +25,7 @@
     <!-- inject:css -->
     <link rel="stylesheet" href="<?= ASSET_URL ?>/css/style.css?v=<?= $styleVersion ?>">
     <!-- endinject -->
-    <link rel="shortcut icon" href="<?= ASSET_URL ?>/images/favicon.png" />
+    <link rel="shortcut icon" href="<?= ASSET_URL ?>/images/favcon.png" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 
     <head>

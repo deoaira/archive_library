@@ -1,35 +1,61 @@
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
   <ul class="nav">
+    <?php $authUser = \Core\Auth::user(); ?>
+    <?php $role = $authUser['role'] ?? 'user'; ?>
     <li class="nav-item">
-      <a class="nav-link" href="dashboard">
+      <a class="nav-link" href="<?= ($role === 'admin') ? 'dashboard' : 'user-dashboard' ?>">
         <i class="icon-grid menu-icon"></i>
         <span class="menu-title">Dashboard</span>
       </a>
     </li>
+
+    <?php if ($role === 'admin'): ?>
     <li class="nav-item">
-      <a class="nav-link" href="orders" aria-expanded="false">
-        <i class="icon-layout menu-icon"></i>
-        <span class="menu-title">Orders</span>
+      <a class="nav-link" data-bs-toggle="collapse" href="#book-catalog-menu" aria-expanded="false" aria-controls="book-catalog-menu">
+        <i class="icon-book menu-icon"></i>
+        <span class="menu-title">Book Catalog</span>
+        <i class="menu-arrow"></i>
+      </a>
+      <div class="collapse" id="book-catalog-menu" data-bs-parent="#sidebar">
+        <ul class="nav flex-column sub-menu">
+          <li class="nav-item"><a class="nav-link" href="book-catalog">View Books</a></li>
+          <li class="nav-item"><a class="nav-link" href="add-book">Add Books</a></li>
+          <li class="nav-item"><a class="nav-link" href="update-book">Update Books</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href='book-request' aria-expanded="false">
+        <i class="ti-clipboard menu-icon"></i>
+        <span class="menu-title">Book Request</span>
 
       </a>
 
     </li>
     <li class="nav-item">
-      <a class="nav-link" href='#' aria-expanded="false">
+      <a class="nav-link" href='book-return-management' aria-expanded="false">
         <i class="icon-layout menu-icon"></i>
-        <span class="menu-title">Products</span>
+        <span class="menu-title">Borrowing and <br> Return Management</span>
 
       </a>
 
     </li>
+    
     <li class="nav-item">
-      <a class="nav-link" href='inventory' aria-expanded="false">
-        <i class="icon-layout menu-icon"></i>
-        <span class="menu-title">Inventory</span>
-
+      <a class="nav-link" data-bs-toggle="collapse" href="#user-management-menu" aria-expanded="false" aria-controls="user-management-menu">
+        <i class="ti-user menu-icon"></i>
+        <span class="menu-title">User Management</span>
+        <i class="menu-arrow"></i>
       </a>
-
+      <div class="collapse" id="user-management-menu" data-bs-parent="#sidebar">
+        <ul class="nav flex-column sub-menu">
+          <li class="nav-item"><a class="nav-link" href="user-management">View Users</a></li>
+          <li class="nav-item"><a class="nav-link" href="add-user">Add Users</a></li>
+          <li class="nav-item"><a class="nav-link" href="update-user">Update Users</a></li>
+        </ul>
+      </div>
     </li>
+  
     <li class="nav-item">
       <a class="nav-link" href='reports' aria-expanded="false">
         <i class="icon-file menu-icon"></i>
@@ -38,32 +64,32 @@
       </a>
 
     </li>
-    <li class="nav-item">
-      <a class="nav-link" data-bs-toggle="collapse" href="#form-elements" aria-expanded="false" aria-controls="form-elements">
-        <i class="icon-columns menu-icon"></i>
-        <span class="menu-title">Delivery Status</span>
-        <i class="menu-arrow"></i>
+    <?php else: ?>
+      <li class="nav-item">
+      <a class="nav-link" href="profile" aria-expanded="false">
+        <i class="icon-head menu-icon"></i>
+        <span class="menu-title">Profile</span>
       </a>
-      <div class="collapse" id="form-elements">
-        <ul class="nav flex-column sub-menu">
-          <li class="nav-item"><a class="nav-link" href="/delivery/delivered">Delivered</a></li>
-          <li class="nav-item"><a class="nav-link" href="/delivery/preparing">Preparing</a></li>
-          <li class="nav-item"><a class="nav-link" href="/delivery/shipped">Shipped</a></li>
-        </ul>
-      </div>
     </li>
+
     <li class="nav-item">
-      <a class="nav-link" data-bs-toggle="collapse" href="#charts" aria-expanded="false" aria-controls="charts">
-        <i class="icon-bar-graph menu-icon"></i>
-        <span class="menu-title">Users Mgmt.</span>
-        <i class="menu-arrow"></i>
+      <a class="nav-link" href="browse-books" aria-expanded="false">
+        <i class="icon-search menu-icon"></i>
+        <span class="menu-title">Browse Books</span>
       </a>
-      <div class="collapse" id="charts">
-        <ul class="nav flex-column sub-menu">
-          <li class="nav-item"> <a class="nav-link" href="pages/charts/chartjs.html">Add Product</a></li>
-        </ul>
-      </div>
     </li>
+
+   
+
+    <li class="nav-item">
+      <a class="nav-link" href="track-books" aria-expanded="false">
+        <i class="ti-map-alt menu-icon"></i>
+        <span class="menu-title">Track Books</span>
+      </a>
+    </li>
+
+    
+    <?php endif; ?>
 
   </ul>
 </nav>

@@ -78,6 +78,236 @@
     + Context Menu
     + Data Tables
     + Datepicker
+*/
+
+/* ==================================================
+   Brown Theme Overrides
+   Source of truth: public/assets/scss/_theme.scss
+   (If you have a SCSS build step, regenerate this file instead.)
+   ================================================== */
+:root {
+  --app-primary: #6f4e37;
+  --app-primary-hover: #5e422f;
+  --app-secondary: #c8a77a;
+  --app-bg: #f3ede3;
+  --app-surface: #fff8f0;
+  --app-text: #2b1d14;
+  --app-muted: #6b4f3f;
+  --app-border: #d8c8b5;
+}
+
+body {
+  color: var(--app-text) !important;
+}
+
+.content-wrapper,
+.footer,
+.doc-header {
+  background: var(--app-bg) !important;
+}
+
+.card,
+.navbar .navbar-brand-wrapper,
+.navbar .navbar-menu-wrapper {
+  background: var(--app-surface) !important;
+}
+
+.app-stat-card {
+  border: 1px solid var(--app-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 22px rgba(43, 29, 20, 0.08) !important;
+}
+.app-stat-title {
+  font-size: 0.9rem !important;
+  opacity: 0.92 !important;
+}
+.app-stat-value {
+  font-size: 1.7rem !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  margin-top: 6px !important;
+}
+
+.app-stat-card--books {
+  background: var(--app-primary) !important;
+  color: #fff8f0 !important;
+}
+.app-stat-card--students {
+  background: var(--app-secondary) !important;
+  color: var(--app-text) !important;
+}
+.app-stat-card--active {
+  background: #8a6a54 !important;
+  color: #fff8f0 !important;
+}
+.app-stat-card--pending {
+  background: #e2c6a1 !important;
+  color: var(--app-text) !important;
+}
+.app-stat-card--requests {
+  background: var(--app-secondary) !important;
+  color: var(--app-text) !important;
+}
+.app-stat-card--overdue {
+  background: #7b3f2a !important;
+  color: #fff8f0 !important;
+}
+
+.btn-app-overdue,
+.btn-app-overdue:focus,
+.btn-app-overdue:active {
+  background: #7b3f2a !important;
+  border-color: #7b3f2a !important;
+  color: #fff8f0 !important;
+}
+.btn-app-overdue:hover {
+  background: #6a3523 !important;
+  border-color: #6a3523 !important;
+  color: #fff8f0 !important;
+}
+
+.app-navbar-logo {
+  height: 46px !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+.auth .brand-logo img.app-auth-logo {
+  width: 240px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  filter: drop-shadow(0 2px 6px rgba(43, 29, 20, 0.12));
+}
+
+a {
+  color: var(--app-primary);
+}
+a:hover,
+a:focus {
+  color: var(--app-primary-hover);
+}
+
+.btn-primary,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--app-primary) !important;
+  border-color: var(--app-primary) !important;
+}
+.btn-primary:hover {
+  background-color: var(--app-primary-hover) !important;
+  border-color: var(--app-primary-hover) !important;
+}
+
+.btn-secondary,
+.btn-secondary:focus,
+.btn-secondary:active {
+  background-color: var(--app-secondary) !important;
+  border-color: var(--app-secondary) !important;
+  color: var(--app-text) !important;
+}
+.btn-secondary:hover {
+  background-color: #b89466 !important;
+  border-color: #b89466 !important;
+  color: var(--app-text) !important;
+}
+
+.bg-primary {
+  background-color: var(--app-primary) !important;
+}
+.text-primary {
+  color: var(--app-primary) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(111, 78, 55, 0.45) !important;
+  box-shadow: 0 0 0 0.2rem rgba(111, 78, 55, 0.18) !important;
+}
+
+.dropdown-menu {
+  background: var(--app-surface) !important;
+  border-color: var(--app-border) !important;
+  box-shadow: 0 10px 30px rgba(43, 29, 20, 0.12) !important;
+}
+.dropdown-divider {
+  border-top-color: var(--app-border) !important;
+}
+.dropdown-item {
+  color: var(--app-text) !important;
+}
+.dropdown-item i,
+.dropdown-item svg {
+  color: var(--app-primary) !important;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: #f1e6db !important;
+  color: var(--app-text) !important;
+}
+
+.navbar .navbar-menu-wrapper .navbar-nav .nav-item.dropdown .count-indicator i {
+  color: var(--app-text) !important;
+}
+.navbar .navbar-menu-wrapper .navbar-nav .nav-item.dropdown .count-indicator .count {
+  background: var(--app-secondary) !important;
+  border-color: var(--app-surface) !important;
+}
+
+.sidebar {
+  background: var(--app-surface) !important;
+}
+.sidebar .nav .nav-item .nav-link {
+  color: var(--app-text) !important;
+}
+.sidebar .nav .nav-item .nav-link i.menu-icon,
+.sidebar .nav .nav-item .nav-link i.menu-arrow {
+  color: #8a6a54 !important;
+}
+.sidebar .nav .nav-item.active > .nav-link {
+  background: var(--app-primary) !important;
+}
+.sidebar .nav .nav-item.active > .nav-link,
+.sidebar .nav .nav-item.active > .nav-link .menu-title,
+.sidebar .nav .nav-item.active > .nav-link i {
+  color: #fff8f0 !important;
+}
+.sidebar .nav:not(.sub-menu) > .nav-item:hover > .nav-link {
+  background: #eadbcc !important;
+  color: var(--app-text) !important;
+}
+.sidebar .nav .nav-item:hover > .nav-link i,
+.sidebar .nav .nav-item:hover > .nav-link .menu-title,
+.sidebar .nav .nav-item:hover > .nav-link .menu-arrow {
+  color: var(--app-text) !important;
+}
+
+.sidebar .nav:not(.sub-menu) > .nav-item > .nav-link[aria-expanded=true] {
+  background: var(--app-primary) !important;
+  color: #fff8f0 !important;
+}
+.sidebar .nav:not(.sub-menu) > .nav-item.active {
+  background: var(--app-primary) !important;
+}
+
+.sidebar .nav.sub-menu {
+  background: #f1e6db !important;
+}
+.sidebar .nav.sub-menu .nav-item::before {
+  background: var(--app-secondary) !important;
+}
+.sidebar .nav.sub-menu .nav-item .nav-link {
+  color: #5a3f2e !important;
+}
+.sidebar .nav.sub-menu .nav-item .nav-link:hover,
+.sidebar .nav.sub-menu .nav-item .nav-link.active {
+  color: var(--app-primary) !important;
+}
+
+.table thead th {
+  background: #f1e6db !important;
+  color: var(--app-text) !important;
+  border-color: var(--app-border) !important;
+}
     + Dropify
     + Dropzone
     + Flot chart
@@ -18208,4 +18438,19 @@ table.dataTable tbody td.select-checkbox:after {
   #settings-trigger {
     display: none;
   }
+}
+
+/* ==================================================
+   Brown Theme Overrides (final)
+   Ensure theme wins over template defaults.
+   ================================================== */
+.text-primary {
+  color: var(--app-primary) !important;
+}
+.auth a.text-primary {
+  color: var(--app-secondary) !important;
+}
+.auth a.text-primary:hover,
+.auth a.text-primary:focus {
+  color: var(--app-primary-hover) !important;
 }

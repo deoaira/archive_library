@@ -1,33 +1,29 @@
-// ==================================================
-// GLOBAL THEME COLORS (single place to edit)
-// ==================================================
-// Brand
-$app-primary: #3844ee !default;
-$app-secondary: #a3a4a5 !default;
-$app-success: #57b657 !default;
-$app-info: #248afd !default;
-$app-warning: #ffc100 !default;
-$app-danger: #ff4747 !default;
-$app-light: #f8f9fa !default;
-$app-dark: #282f3a !default;
+
+$app-primary: #6f4e37 !default;   
+$app-secondary: #c8a77a !default; 
+$app-success: #5c7a3a !default;   
+$app-info: #8c5a3c !default;      
+$app-warning: #d4a017 !default;  
+$app-danger: #b3472d !default;   
+$app-light: #f6f0e8 !default;    
+$app-dark: #2b1d14 !default;      
 
 // Base UI
-$app-bg: #f5f7ff !default;
-$app-text: #1f1f1f !default;
-$app-border: #ced4da !default;
+$app-bg: #f3ede3 !default;
+$app-text: #2b1d14 !default;
+$app-border: #d8c8b5 !default;
 
 // Sidebar (light mode)
-$app-sidebar-bg: #fff !default;
+$app-sidebar-bg: #fff8f0 !default;
 $app-sidebar-text: $app-text !default;
-$app-sidebar-icon: #9ca3af !default;
-$app-sidebar-hover-bg: #1f2937 !default;
+$app-sidebar-icon: #8a6a54 !default;
+$app-sidebar-hover-bg: #eadbcc !default;
 $app-sidebar-active-bg: $app-primary !default;
-$app-sidebar-active-text: #ffffff !default;
-$app-sidebar-submenu-bg: #0f172a !default;
-$app-sidebar-submenu-text: #cbd5e1 !default;
+$app-sidebar-active-text: #fff8f0 !default;
+$app-sidebar-submenu-bg: #f1e6db !default;
+$app-sidebar-submenu-text: #5a3f2e !default;
 
 // Sidebar (dark mode)
-$app-sidebar-dark-bg: #232227 !default;
-$app-sidebar-dark-active-bg: #db339b !default;
-$app-sidebar-dark-hover-bg: #00ff62 !default;
-
+$app-sidebar-dark-bg: #2b1d14 !default;
+$app-sidebar-dark-active-bg: #6f4e37 !default;
+$app-sidebar-dark-hover-bg: #3a261a !default;
